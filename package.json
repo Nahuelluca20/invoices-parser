@@ -4,12 +4,17 @@
   "scripts": {
     "dev": "wrangler dev",
     "deploy": "wrangler deploy --minify",
-    "cf-typegen": "wrangler types --env-interface CloudflareBindings"
+    "cf-typegen": "wrangler types --env-interface CloudflareBindings",
+    "check": "biome check .",
+    "format": "biome format . --write",
+    "lint": "biome lint .",
+    "lint:fix": "biome lint . --fix"
   },
   "dependencies": {
     "hono": "^4.9.6"
   },
   "devDependencies": {
+    "@biomejs/biome": "^2.2.2",
     "wrangler": "^4.4.0"
   }
 }
