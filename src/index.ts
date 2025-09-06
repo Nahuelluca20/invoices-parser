@@ -2,13 +2,16 @@ import type { D1Database } from "@cloudflare/workers-types";
 import { Hono } from "hono";
 import { createDb } from "./db/connection";
 import seed from "./routes/seed";
+import webhooks from "./routes/webhooks";
 import { generateAICategoriesPrompt } from "./utils/ai-categories";
 
-type Bindings = {
+export type Bindings = {
 	DB: D1Database;
 };
 
 const app = new Hono<{ Bindings: Bindings }>();
+
+app.route("/webhooks", webhooks);
 
 app.get("/", (c) => {
 	return c.text("Hello Hono!");
