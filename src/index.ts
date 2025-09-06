@@ -7,6 +7,7 @@ import { generateAICategoriesPrompt } from "./utils/ai-categories";
 
 export type Bindings = {
 	DB: D1Database;
+	CLERK_WEBHOOK_SECRET: string;
 };
 
 const app = new Hono<{ Bindings: Bindings }>();

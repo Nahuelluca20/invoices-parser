@@ -23,7 +23,6 @@ export async function createUser(
 	userData: InsertUserType,
 ): Promise<InsertUserType> {
 	const newUser = await db.insert(user).values(userData).returning();
-	console.log("newuser", newUser);
 	return newUser[0];
 }
 
