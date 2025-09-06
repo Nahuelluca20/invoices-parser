@@ -8,13 +8,21 @@
     "check": "biome check .",
     "format": "biome format . --write",
     "lint": "biome lint .",
-    "lint:fix": "biome lint . --fix"
+    "lint:fix": "biome lint . --fix",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "wrangler d1 migrations apply invoice-parser-db --local",
+    "db:migrate:prod": "wrangler d1 migrations apply invoice-parser-db",
+    "db:studio": "drizzle-kit studio"
   },
   "dependencies": {
+    "@hono/clerk-auth": "^3.0.3",
+    "drizzle-kit": "^0.31.4",
+    "drizzle-orm": "^0.44.5",
     "hono": "^4.9.6"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.2.2",
+    "@cloudflare/workers-types": "^4.20250904.0",
     "wrangler": "^4.4.0"
   }
 }
