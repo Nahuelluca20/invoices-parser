@@ -1,35 +1,35 @@
 import type { Database } from "./connection";
 import { categories, expenseTypes, subcategories } from "./schemas/categories";
 import {
-  categorySeedData,
-  expenseTypeSeedData,
-  subcategorySeedData,
+	categorySeedData,
+	expenseTypeSeedData,
+	subcategorySeedData,
 } from "./seed-data/categories";
 
 export async function seedCategories(db: Database) {
-  console.log("Seeding categories...");
+	console.log("Seeding categories...");
 
-  // Insert categories
-  await db.insert(categories).values(categorySeedData).onConflictDoNothing();
-  console.log(`Inserted ${categorySeedData.length} categories`);
+	// Insert categories
+	await db.insert(categories).values(categorySeedData).onConflictDoNothing();
+	console.log(`Inserted ${categorySeedData.length} categories`);
 
-  // Insert subcategories
-  await db
-    .insert(subcategories)
-    .values(subcategorySeedData)
-    .onConflictDoNothing();
-  console.log(`Inserted ${subcategorySeedData.length} subcategories`);
+	// Insert subcategories
+	await db
+		.insert(subcategories)
+		.values(subcategorySeedData)
+		.onConflictDoNothing();
+	console.log(`Inserted ${subcategorySeedData.length} subcategories`);
 
-  // Insert expense types
-  await db
-    .insert(expenseTypes)
-    .values(expenseTypeSeedData)
-    .onConflictDoNothing();
-  console.log(`Inserted ${expenseTypeSeedData.length} expense types`);
+	// Insert expense types
+	await db
+		.insert(expenseTypes)
+		.values(expenseTypeSeedData)
+		.onConflictDoNothing();
+	console.log(`Inserted ${expenseTypeSeedData.length} expense types`);
 
-  console.log("Categories seeding completed!");
+	console.log("Categories seeding completed!");
 }
 
 export async function seedAll(db: Database) {
-  await seedCategories(db);
+	await seedCategories(db);
 }
