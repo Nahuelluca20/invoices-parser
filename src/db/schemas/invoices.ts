@@ -4,7 +4,7 @@ import { categories, expenseTypes, subcategories } from "./categories";
 import { user } from "./users";
 
 export const invoice = sqliteTable("invoice", {
-	id: text("id").primaryKey().notNull().default(sql`(uuid())`),
+	id: text("id").primaryKey().notNull(),
 	ownerId: text("owner_id")
 		.notNull()
 		.references(() => user.id),

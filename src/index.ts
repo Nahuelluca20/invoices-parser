@@ -1,6 +1,7 @@
 import type { D1Database } from "@cloudflare/workers-types";
 import { Hono } from "hono";
 import { createDb } from "./db/connection";
+import invoices from "./routes/invoices";
 import seed from "./routes/seed";
 import webhooks from "./routes/webhooks";
 import { generateAICategoriesPrompt } from "./utils/ai-categories";
@@ -8,11 +9,13 @@ import { generateAICategoriesPrompt } from "./utils/ai-categories";
 export type Bindings = {
 	DB: D1Database;
 	CLERK_WEBHOOK_SECRET: string;
+	ANTHROPIC_API_KEY: string;
 };
 
 const app = new Hono<{ Bindings: Bindings }>();
 
 app.route("/webhooks", webhooks);
+app.route("/invoices", invoices);
 
 app.get("/", (c) => {
 	return c.text("Hello Hono!");
