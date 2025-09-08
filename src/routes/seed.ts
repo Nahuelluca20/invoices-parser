@@ -9,7 +9,7 @@ type Bindings = {
 
 const seed = new Hono<{ Bindings: Bindings }>();
 
-seed.post("/seed", async (c) => {
+seed.post("/categories", async (c) => {
 	try {
 		const db = createDb(c.env.DB);
 		await seedAll(db);

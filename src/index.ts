@@ -17,15 +17,6 @@ const app = new Hono<{ Bindings: Bindings }>();
 app.route("/webhooks", webhooks);
 app.route("/invoices", invoices);
 
-app.get("/", (c) => {
-	return c.text("Hello Hono!");
-});
-
-app.get("/db-test", async (c) => {
-	const db = createDb(c.env.DB);
-	return c.json({ message: "Database connection ready" });
-});
-
 app.get("/ai-categories", async (c) => {
 	try {
 		const db = createDb(c.env.DB);
@@ -39,6 +30,39 @@ app.get("/ai-categories", async (c) => {
 	}
 });
 
-app.route("/", seed);
+app.get("/", (c) => {
+	return c.text("Hello Hono!");
+});
+
+/** Only use to populate database */
+// app.route("/seed", seed);
+
+/** Only use for test the local db connection */
+// app.get("/db-test", async (c) => {
+//   const db = createDb(c.env.DB);
+//   try {
+//     // Test if categories table exists and is accessible
+//     const { categories, subcategories, expenseTypes } = await import(
+//       "./db/schemas/categories"
+//     );
+//     const categoryCount = await db.select().from(categories);
+//     const subcategoryCount = await db.select().from(subcategories);
+//     const expenseTypeCount = await db.select().from(expenseTypes);
+
+//     return c.json({
+//       message: "Database connection ready",
+//       counts: {
+//         categories: categoryCount.length,
+//         subcategories: subcategoryCount.length,
+//         expenseTypes: expenseTypeCount.length,
+//       },
+//     });
+//   } catch (error) {
+//     return c.json({
+//       message: "Database connection ready but tables may not exist",
+//       error: error instanceof Error ? error.message : "Unknown error",
+//     });
+//   }
+// });
 
 export default app;

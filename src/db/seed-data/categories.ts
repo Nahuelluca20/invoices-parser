@@ -231,14 +231,14 @@ export const subcategorySeedData = [
 		categoryId: "taxes",
 		name: "Monotributo",
 		description: "Monotributo tax payments",
-		afipDeductibleOverride: false,
+		afipDeductibleOverride: 0,
 	},
 	{
 		id: "afip_fees",
 		categoryId: "taxes",
 		name: "AFIP Fees",
 		description: "AFIP administrative fees",
-		afipDeductibleOverride: false,
+		afipDeductibleOverride: 0,
 	},
 	{
 		id: "municipal",
