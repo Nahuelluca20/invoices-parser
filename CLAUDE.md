@@ -9,19 +9,20 @@ It extracts the relevant information, stores it, and allows users to perform sem
 
 ## Development Commands
 
-- `npm run dev` - Start development server with Wrangler
-- `npm run deploy` - Deploy to Cloudflare Workers (minified)
-- `npm run lint` - Run Biome linter
-- `npm run lint:fix` - Run Biome linter with auto-fix
-- `npm run check` - Run Biome checker
-- `npm run format` - Format code with Biome (auto-write)
+- `bun run dev` - Start development server with Wrangler
+- `bun run deploy` - Deploy to Cloudflare Workers (minified)
+- `bun run lint` - Run Biome linter
+- `bun run lint:fix` - Run Biome linter with auto-fix
+- `bun run check` - Run Biome checker
+- `bun run format` - Format code with Biome (auto-write)
 
 ### Database Commands
 
-- `npm run db:generate` - Generate Drizzle migrations
-- `npm run db:migrate` - Apply migrations to local D1 database
-- `npm run db:migrate:prod` - Apply migrations to production D1 database
-- `npm run db:studio` - Open Drizzle Studio for database management
+- `bun run db:generate` - Generate Drizzle migrations
+- `bun run db:migrate` - Apply migrations to local D1 database
+- `bun run db:migrate:prod` - Apply migrations to production D1 database
+- `bun run db:studio` - Open Drizzle Studio for database management
+- `bun run cf-typegen` - Generate Cloudflare Workers types for proper TypeScript integration
 
 ## Architecture
 
@@ -34,15 +35,21 @@ It extracts the relevant information, stores it, and allows users to perform sem
 - **Linting/Formatting**: Biome
 
 ### Code Structure
-- `src/index.ts` - Main Hono app entry point with D1 database binding
-- `src/db/schema.ts` - Drizzle database schema (users, invoices)
+- `src/index.ts` - Main Hono app entry point with D1 database binding and route registration
+- `src/db/schemas/` - Drizzle database schemas (users, invoices, categories, subcategories, expense types)
 - `src/db/connection.ts` - Database connection utility
-- `src/routes/` - API route handlers (currently empty)
+- `src/db/queries/` - Database query functions organized by entity
+- `src/routes/` - API route handlers (webhooks, invoices, seed)
+- `src/types/` - TypeScript type definitions (webhooks, invoices)
+- `src/utils/` - Utility functions (AI categorization, invoice helpers)
 - `drizzle.config.ts` - Drizzle configuration for D1 database
 - `wrangler.jsonc` - Cloudflare Workers configuration
 
 ### Database Schema
-The main entities are `user` (Clerk auth integration) and `invoice` with comprehensive fields for issuer/recipient details, metadata, and AI-extracted information. The invoice table includes fields for semantic search integration and automatic categorization.
+The project uses a relational schema with:
+- **Users**: Clerk authentication integration (`user` table)
+- **Categories System**: Hierarchical structure with `categories` → `subcategories` → `expense_types` for invoice classification
+- **Invoices**: Comprehensive `invoice` table with AI-extracted issuer/recipient information, metadata, and foreign key relationships to the categories system
 
 ## Features
 
@@ -73,3 +80,36 @@ Example of structured output:
   "expense_type": "operational"
 }
 ```
+
+## Development Requirements
+
+### Database Development
+
+The project uses a relational schema with three main entity groups:
+- **Users**: Clerk authentication integration with user profiles
+- **Categories System**: Hierarchical categories → subcategories → expense types for invoice classification
+- **Invoices**: Comprehensive invoice data with AI-extracted issuer/recipient information, metadata, and automatic categorization
+
+Key database operations:
+- Schema changes: Always run `bun run db:generate` after modifying schemas in `src/db/schemas/`
+- Seeding: Database can be seeded via the `/seed` endpoint to populate categories and expense types
+
+### API Structure
+
+- `/webhooks` - Clerk user management webhooks with Svix validation
+- `/invoices` - Invoice CRUD operations and PDF processing
+- `/seed` - Database seeding endpoint
+- `/ai-categories` - AI categorization prompt generation
+
+### Cloudflare Workers Configuration
+
+The app runs on Cloudflare Workers with:
+- D1 database binding as `DB`  
+- Environment variables: `CLERK_WEBHOOK_SECRET`, `ANTHROPIC_API_KEY`
+- Node.js compatibility enabled for Langchain.js integration
+
+# important-instruction-reminders
+Do what has been asked; nothing more, nothing less.
+NEVER create files unless they're absolutely necessary for achieving your goal.
+ALWAYS prefer editing an existing file to creating a new one.
+NEVER proactively create documentation files (*.md) or README files. Only create documentation files if explicitly requested by the User.
